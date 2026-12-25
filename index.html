@@ -1,515 +1,253 @@
 <!DOCTYPE html>
-<html lang="fa">
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>My Website</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas Letter</title>
 <style>
-
-/* -------------------------
-   GENERAL SETTINGS
-------------------------- */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
 body {
-    font-family: Tahoma, Arial, sans-serif;
-    min-height: 100vh;
-
-    background-color: #f5dce8;
-    background-image: url("file:///E:/steven/background.jpg.jpg");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  background: radial-gradient(ellipse at top, #fff 5%, #fff1f5 55%, #f6dce7);
+  color: #713e49;
+}
+main { text-align: center; padding: 24px; }
+.tree {
+  position: relative;
+  width: min(320px, 78vw);
+  margin: auto;
+}
+.tree svg { display: block; width: 100%; }
+button { cursor: pointer; font: inherit; }
+.envelope {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  width: 34%;
+  aspect-ratio: 1.55;
+  border: 1px solid #b88a77;
+  border-radius: 4px;
+  background: #fff1db;
+  box-shadow: 0 5px 12px #44251d55;
+  padding: 0;
+  transition: scale .2s;
+}
+.envelope:hover { scale: 1.1; }
+.envelope svg { width: 100%; height: 100%; }
+.hint { font-size: 15px; letter-spacing: 2px; }
+dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(440px, 92vw);
+  max-height: 88vh;
+  color: #674839;
+}
+dialog::backdrop {
+  background: #573b4b55;
+  backdrop-filter: blur(5px);
+}
+.paper {
+  position: relative;
+  padding: 28px;
+  background: #fff5e3;
+  box-shadow: inset 0 0 35px #c79c653b, 0 12px 40px #51342c40;
+  border: 2px solid #d5b79c;
+}
+.inner {
+  border: 2px solid #a43d45;
+  border-radius: 15px 9px 18px 10px;
+  padding: 30px 18px;
+  text-align: center;
+}
+.close {
+  position: absolute;
+  top: 4px;
+  right: 7px;
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  color: #a43d45;
+}
+input {
+  width: 100%;
+  max-width: 180px;
+  padding: 12px;
+  border: 1px solid #c9a99a;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 7px;
+  background: #fffaf0;
+}
+.open {
+  display: block;
+  margin: 14px auto 0;
+  padding: 10px 24px;
+  background: #a43d45;
+  color: white;
+  border: 0;
+  border-radius: 20px;
+}
+#error { color: #a43d45; font-size: 14px; }
+#message { line-height: 1.8; white-space: pre-wrap; }
+[hidden] { display: none !important; }
+.paper {
+  background:
+    radial-gradient(ellipse at 12% 18%, #d8b98a55, transparent 38%),
+    radial-gradient(ellipse at 90% 85%, #c9a47744, transparent 42%),
+    linear-gradient(135deg, #fffdf4, #f5e7ce 55%, #ead6b8);
+  border-color: #d3b99a;
+  box-shadow: inset 0 0 32px #a77c4933, 0 16px 45px #51342c40;
 }
 
-
-/* -------------------------
-   MAIN CONTAINER
-------------------------- */
-
-.container {
-
-    max-width: 950px;
-
-    margin: auto;
-
-    padding: 40px;
-
-    background: rgba(30, 35, 35, 0.13);
-
-    border: 1px solid rgba(255,255,255,0.5);
-
-    border-radius: 15px;
-
+.inner {
+  border-color: #a52e3e;
 }
 
-
-/* -------------------------
-   SECTIONS
-------------------------- */
-
-.section {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 35px;
-
-    margin-bottom: 90px;
-
+#message:not([hidden]) {
+  animation: letterReveal 1.1s cubic-bezier(.2,.7,.2,1) both;
 }
 
-
-/* -------------------------
-   TEXT SETTINGS
-------------------------- */
-
-.text-box {
-
-    flex: 1;
-
-    color: white;
-
-    font-size: 16px;
-
-    line-height: 2.2;
-
-    padding: 18px;
-
-    background: rgba(25, 30, 30, 0.55);
-
-    border-radius: 10px;
-
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-
-}
-
-
-/* Persian text */
-
-.persian {
-
-    direction: rtl;
-
-    text-align: right;
-
-}
-
-
-/* English text */
-
-.english {
-
-    direction: ltr;
-
-    text-align: left;
-
-}
-
-
-/* -------------------------
-   PHOTO SETTINGS
-------------------------- */
-
-.photo-box {
-
-    flex: 0 0 40%;
-
-    height: 210px;
-
-    overflow: hidden;
-
-    border: 2px solid rgba(255,255,255,0.75);
-
-    border-radius: 12px;
-
-    background: rgba(255,255,255,0.3);
-
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-
-}
-
-
-/* Actual images */
-
-.photo-box img {
-
-    width: 100%;
-
-    height: 100%;
-
-    object-fit: cover;
-
-    display: block;
-
-    animation: floating 5s ease-in-out infinite;
-
-}
-
-
-/* Image animation */
-
-@keyframes floating {
-
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.05);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-
-}
-
-
-/* -------------------------
-   SCROLL REVEAL ANIMATION
-------------------------- */
-
-.reveal {
-
+@keyframes letterReveal {
+  from {
     opacity: 0;
-
-    transform: translateY(45px);
-
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
-
-}
-
-
-.reveal.show {
-
+    transform: translateY(24px) scaleY(.85);
+    transform-origin: top;
+  }
+  to {
     opacity: 1;
-
-    transform: translateY(0);
-
+    transform: translateY(0) scaleY(1);
+    transform-origin: top;
+  }
 }
 
-
-/* -------------------------
-   MOBILE RESPONSIVE
-------------------------- */
-
-@media (max-width: 600px) {
-
-    body {
-
-        padding: 20px 12px;
-
-        background-attachment: scroll;
-
-    }
-
-    .container {
-
-        padding: 18px;
-
-    }
-
-    .section {
-
-        flex-direction: column;
-
-        gap: 20px;
-
-        margin-bottom: 65px;
-
-    }
-
-    .photo-box {
-
-        width: 100%;
-
-        flex: none;
-
-        height: 220px;
-
-    }
-
-    .text-box {
-
-        width: 100%;
-
-        font-size: 15px;
-
-    }
-
+.envelope {
+  animation: envelopeGlow 2.8s ease-in-out infinite;
 }
 
-
-/* Respect reduced motion settings */
+@keyframes envelopeGlow {
+  0%, 100% { box-shadow: 0 5px 12px #44251d55; }
+  50% { box-shadow: 0 5px 20px #f4c985aa; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-
-    .reveal {
-
-        transition: none;
-
-    }
-
-    .photo-box img {
-
-        animation: none;
-
-    }
-
+  #message:not([hidden]), .envelope {
+    animation: none;
+  }
 }
-
 </style>
-
 </head>
-
-
 <body>
+<main>
+  <div class="tree">
+    <svg viewBox="0 0 300 380" aria-label="Decorated Christmas tree">
+      <defs>
+        <linearGradient id="green" x2="1" y2="1">
+          <stop stop-color="#83aa8a"/>
+          <stop offset="1" stop-color="#315d49"/>
+        </linearGradient>
+      </defs>
+      <rect x="136" y="310" width="28" height="56" rx="5" fill="#987055"/>
+      <path d="M150 30 L91 120 L115 115 L63 198 L94 190
+               L35 290 Q150 335 265 290 L206 190 L237 198
+               L185 115 L209 120 Z" fill="url(#green)"/>
+      <path d="M150 8 L157 23 L174 25 L162 37 L165 54
+               L150 46 L135 54 L138 37 L126 25 L143 23 Z"
+            fill="#e9bd73"/>
+      <g fill="#e9b5b9">
+        <circle cx="130" cy="111" r="8"/>
+        <circle cx="178" cy="153" r="9"/>
+        <circle cx="91" cy="218" r="9"/>
+        <circle cx="206" cy="263" r="10"/>
+      </g>
+      <g fill="#f7d894">
+        <circle cx="164" cy="82" r="5"/>
+        <circle cx="105" cy="165" r="6"/>
+        <circle cx="149" cy="182" r="6"/>
+        <circle cx="68" cy="274" r="6"/>
+        <circle cx="178" cy="297" r="6"/>
+      </g>
+      <g fill="none" stroke="#f2d59e" stroke-width="3">
+        <path d="M105 122 Q145 151 190 130"/>
+        <path d="M76 205 Q145 242 222 208"/>
+      </g>
+    </svg>
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <svg viewBox="0 0 100 65">
+        <path d="M1 64 L50 28 L99 64" fill="#ead1b4" stroke="#b88a77"/>
+        <path d="M1 1 L50 37 L99 1" fill="#fff5e4" stroke="#b88a77"/>
+        <path d="M50 46 C29 32 43 23 50 32 C57 23 71 32 50 46Z"
+              fill="#a43d45"/>
+      </svg>
+    </button>
+  </div>
+  <p class="hint">A letter for you</p>
+</main>
+<dialog id="letter">
+  <div class="paper">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="inner">
+      <form id="lock">
+        <h2>Private letter</h2>
+        <p>Enter the password to open it.</p>
+        <input id="password" type="password" inputmode="numeric"
+               maxlength="4" required aria-label="Password">
+        <button class="open" type="submit">Open letter</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <section id="message" hidden>
+        <h2>Dear Amin</h2>
+        <p>Actually there r so many things to say, but i js want to say that im really so happy for having u in my life and meeting u was the best thing that have ever happend to me
+u r the kindest, coolest, and most beautiful person in this wrld I've ever meet
+I hope u to always be happyy and get whatever u want
+ur heart is like a diamond very bright and beautiful and praiseworthy, so don't let these shit people break it
+u r very different from other people and u know it better than me
+I hope this year will be one of the best years of ur life and lots of good things happen to u
+Remember u always have me on ur side no matter what happens 
+u'll stay with me till next Christmas and other Christmases 
+I luv u more than u think my pookiee wookiee 
+Merryyy Christmassss🎄💕
 
-
-<div class="container">
-
-
-<!-- SECTION 1 -->
-
-<div class="section reveal">
-
-    <div class="text-box persian">
-
-        <p>خوشحالم که تمام این مدت باهم دوست بودیم
-        </p>
-
+from bita to my dearest person</p>
+        <p>🎄</p>
+      </section>
     </div>
-
-    <div class="photo-box">
-
-        <img src="photo1.jpg" alt="Photo 1">
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 2 -->
-
-<div class="section reveal">
-
-    <div class="photo-box">
-
-        <img src="photo2.jpg" alt="Photo 2">
-
-    </div>
-
-    <div class="text-box english">
-
-        <p> 
- تو خیلی مهربونی و ادم فوقالعاده ای هستی امیدوارم این دنیا باهات مهربون باشه 
-همانطور که هستی
-        </p>
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 3 -->
-
-<div class="section reveal">
-
-    <div class="text-box persian">
-<p>
-            ممنون که خیلی جاها بهم کمک کردی و کنارم بودی،خیلی واسم با ارزشی
-        </p>
-
-    </div>
-
-    <div class="photo-box">
-
-        <img src="photo3.jpg" alt="Photo 3">
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 4 -->
-
-<div class="section reveal">
-
-    <div class="photo-box">
-
-        <img src="photo4.jpg" alt="Photo 4">
-
-    </div>
-
-    <div class="text-box english">
-
-        <p>
-               هیچ چیز بدی راجب تو وجود نداره،هر چیز راجب تو خوب و قشنگه
-        </p>
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 5 -->
-
-<div class="section reveal">
-
-    <div class="text-box persian">
-
-        <p>
-            امیدوارم منم بتونم خوشحالت کنم و دوست خوبی باشم واست
-        </p>
-
-    </div>
-
-    <div class="photo-box">
-
-        <img src="photo5.jpg" alt="Photo 5">
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 6 -->
-
-<div class="section reveal">
-
-    <div class="photo-box">
-
-        <img src="photo6.jpg" alt="Photo 6">
-
-    </div>
-
-    <div class="text-box english">
-
-        <p>
-            استیون تو روحت قشنگ و زیباست،درست مثل ماه و ستاره ها
-        </p>
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 7 -->
-
-<div class="section reveal">
-
-    <div class="text-box persian">
-
-        <p>
-            تو زندگیت همیشه خوشحال و اجازه نده ادما باعث ناراحتیت شن 
-یا تاثییر منفی بزارن،همیشه خودت باش
-        </p>
-
-    </div>
-
-    <div class="photo-box">
-
-        <img src="photo7.jpg" alt="Photo 7">
-
-    </div>
-
-</div>
-
-
-
-<!-- SECTION 8 -->
-
-<div class="section reveal">
-
-    <div class="photo-box">
-
-        <img src="photo8.jpg" alt="Photo 8">
-
-    </div>
-
-    <div class="text-box english">
-
-        <p>
-            امیدوارم همیشه باهم دوست بمونیم لحظات و خاطرات خوبی باهم داشته باشیم
-        </p>
-
-    </div>
-
-</div>
-
-
-</div>
-
-
-
-<!-- SCROLL ANIMATION SCRIPT -->
-
+  </div>
+</dialog>
 <script>
+const letter = document.getElementById("letter");
+const lock = document.getElementById("lock");
+const message = document.getElementById("message");
+const password = document.getElementById("password");
+const error = document.getElementById("error");
 
-const sections = document.querySelectorAll('.reveal');
-
-const observer = new IntersectionObserver(
-
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add('show');
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    },
-
-    {
-
-        threshold: 0.15
-
-    }
-
-);
-
-
-sections.forEach((section) => {
-
-    observer.observe(section);
-
-});
-
+document.getElementById("envelope").onclick = () => {
+  lock.hidden = false;
+  message.hidden = true;
+  password.value = "";
+  error.textContent = "";
+  letter.showModal();
+  password.focus();
+};
+document.getElementById("close").onclick = () => letter.close();
+lock.onsubmit = (e) => {
+  e.preventDefault();
+  if (password.value === "0000") {
+    lock.hidden = true;
+    message.hidden = false;
+  } else {
+    error.textContent = "Incorrect password. Try again.";
+    password.value = "";
+    password.focus();
+  }
+};
 </script>
-
-
 </body>
-
 </html>
